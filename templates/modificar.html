@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="flex flex-col items-center justify-center min-h-screen py-20 px-4 bg-gray-50 " style="margin-top: 50px">
+   <br>
+    <div class="w-full max-w-lg bg-white shadow-xl rounded-[2rem] overflow-hidden border border-gray-100">
+
+        <div class="bg-white pt-12 pb-6 px-10 text-center">
+            <h2 class="text-gray-900 text-2xl font-black uppercase tracking-tighter">Modificar Alumno</h2>
+            <div class="h-1 w-12 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <form action="{{ url_for('modificar') }}" method="POST" class="px-10 py-10 space-y-8">
+            {{ form.csrf_token }}
+            <input type="hidden" name="id" value="{{ form.id.data }}">
+
+            <div class="flex flex-col items-center">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Nombre(s)</label>
+                <input type="text" name="nombre" value="{{ form.nombre.data if form.nombre.data else '' }}"
+                    class="block w-full text-center px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-700 font-semibold focus:bg-white focus:border-blue-500 focus:ring-0 transition-all outline-none"
+                    required />
+            </div>
+
+            <div class="flex flex-col items-center">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Apellidos</label>
+                <input type="text" name="apellidos" value="{{ form.apellidos.data if form.apellidos.data else '' }}"
+                    class="block w-full text-center px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-700 font-semibold focus:bg-white focus:border-blue-500 focus:ring-0 transition-all outline-none"
+                    required />
+            </div>
+
+            <div class="flex flex-col items-center">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Correo Electrónico</label>
+                <input type="email" name="email" value="{{ form.email.data if form.email.data else '' }}"
+                    class="block w-full text-center px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-700 font-semibold focus:bg-white focus:border-blue-500 focus:ring-0 transition-all outline-none"
+                    required />
+            </div>
+
+            <div class="flex flex-col items-center">
+                <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Teléfono</label>
+                <input type="text" name="telefono" value="{{ form.telefono.data if form.telefono.data else '' }}"
+                    class="block w-full text-center px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-700 font-semibold focus:bg-white focus:border-blue-500 focus:ring-0 transition-all outline-none"
+                    required />
+            </div>
+
+            <div class="pt-6 space-y-4">
+                <button type="submit"
+                    class="w-full py-4 bg-blue-600 text-white font-black text-xs uppercase tracking-[0.2em] rounded-xl shadow-lg shadow-blue-100 hover:bg-blue-700 hover:-translate-y-0.5 transition-all active:scale-95">
+                    Actualizar Registro
+                </button>
+
+                <div class="text-center">
+                    <a href="{{ url_for('index') }}" class="text-[10px] font-black text-gray-400 hover:text-gray-600 uppercase tracking-widest transition-colors">
+                        Cancelar
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

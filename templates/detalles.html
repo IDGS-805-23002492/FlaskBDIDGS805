@@ -23,9 +23,12 @@
     <div class="flex flex-col items-center">
         <img class="w-24 h-24 mb-6 rounded-full" src="{{url_for('static',filename='img/descarga.png')}}" alt="Bonnie image"/>
             <h5 class="mb-0.5 text-x1 front-semibold tracking-tight text-heading">
-            Nombre: {{ nombre }}{{ apaterno }}</h5>
+            Nombre: {{ nombre }}{{" "}}{{ apellidos }}</h5>
         <h3 class="mb-2 text-2xl tracking-tight text-gray-900 dark:hover:text-white">
             Correo: {{ email }}
+        </h3>
+        <h3 class="mb-2 text-2xl tracking-tight text-gray-900 dark:hover:text-white">
+            Telefono: {{ telefono }}
         </h3>
         <div class="flex mt-4 md:mt-6 gap-4">
              <a href="index" style="border-radius: 6px;" class="inline-block w-64 text-center text-white bg-blue-600 hover:bg-blue-700 shadow-md font-semibold rounded-md text-sm px-2 py-2 transition-all duration-300">
@@ -36,6 +39,4 @@
      </div>
 </div>
     </div>
-
-
 {% endblock %}

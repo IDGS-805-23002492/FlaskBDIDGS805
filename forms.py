@@ -5,13 +5,13 @@ from wtforms import validators
 
 
 class UserForm(Form):
-    matricula=IntegerField("id")
+    id=IntegerField("id")
 
     nombre=StringField("Nombre",[
          validators.DataRequired(message="El campo es requerido"),
          validators.length(min=4, max=10, message="Ingrese nombre valido")
     ])
-    apaterno=StringField("Apaterno", [
+    apellidos=StringField("Apellidos", [
         validators.DataRequired(message="El campo es requerido"),
         validators.length(min=4, max=10, message="Ingrese apellido valido")
 
@@ -20,4 +20,5 @@ class UserForm(Form):
         validators.DataRequired(message="El campo es requerido"),
         validators.Email(message="Ingrese un correo valido")
     ])
-
+    telefono = StringField("Telefono", [
+    ])
