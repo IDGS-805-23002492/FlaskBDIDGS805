@@ -1,5 +1,5 @@
 from wtforms import Form
-from wtforms import IntegerField,StringField,HiddenField
+from wtforms import IntegerField,StringField,SelectField
 from wtforms import EmailField
 from wtforms import validators
 
@@ -38,3 +38,16 @@ class UserForm2(Form):
         validators.DataRequired(message="El campo es requerido"),
         validators.Email(message="Ingrese un correo valido")
     ])
+
+
+class CursoForm(Form):
+    id = IntegerField("id")
+    nombre = StringField("Nombre", [
+        validators.DataRequired()
+    ])
+
+    descripcion = StringField("Descripcion", [
+        validators.DataRequired()
+    ])
+
+    maestro_id = SelectField("Maestro", coerce=int)

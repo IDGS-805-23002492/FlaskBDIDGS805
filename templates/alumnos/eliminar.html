@@ -14,7 +14,7 @@
             <p class="text-[10px] text-gray-500 font-medium">{{ form.telefono.data }}</p>
         </div>
 
-        <form action="{{ url_for('eliminar') }}" method="POST" class="flex flex-col gap-3">
+        <form action="{{ url_for('alumnos.eliminar') }}" method="POST" class="flex flex-col gap-3">
             {{ form.csrf_token }}
             <input type="hidden" name="id" value="{{ form.id.data }}">
 
@@ -23,7 +23,7 @@
                 <i class="fa-solid fa-trash-can mr-2"></i> ELIMINAR
             </button>
 
-            <a href="{{ url_for('index') }}" class="mt-2 text-[10px] font-bold text-gray-400 hover:text-gray-600 uppercase tracking-widest transition-colors">
+            <a href="{{ url_for('alumnos.index') }}" class="mt-2 text-[10px] font-bold text-gray-400 hover:text-gray-600 uppercase tracking-widest transition-colors">
                 CANCELAR
             </a>
             </form>

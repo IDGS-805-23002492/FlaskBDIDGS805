@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+
+<div class="flex flex-col items-center justify-center min-h-screen py-16 px-4 bg-gray-50">
+        <br><br>
+    <div class="w-full max-w-2xl bg-white shadow-2xl rounded-3xl overflow-hidden border border-gray-100">
+
+        <div class="bg-green-600 py-10 px-10 text-center">
+            <h2 class="text-white text-3xl font-black uppercase tracking-tighter">Registro de Cursos</h2>
+            <p class="text-green-100 text-sm mt-2 font-bold uppercase tracking-widest opacity-80">Gestión Académica UTL</p>
+        </div>
+            <br>
+        <form action="{{ url_for('cursos.addcurso') }}" method="POST" class="p-12 space-y-8">
+
+            <div>
+                <label for="nombre" class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2 ml-2">Nombre Curso</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <i class="fas fa-user text-gray-400 text-xl"></i>
+                    </div>
+                    <input type="text" name="nombre" id="nombre" value="{{ form.nombre.data if form.nombre.data else '' }}"
+                        class="block w-full pl-14 pr-6 py-5 bg-gray-50 border-2 border-gray-100 rounded-2xl text-lg font-medium placeholder-gray-300 focus:outline-none focus:ring-4 focus:ring-green-500/20 focus:border-green-500 transition-all"
+                         required />
+                </div>
+            </div>
+                <br>
+            <div>
+                <label for="apellidos" class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2 ml-2">Descripcion</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <i class="fas fa-id-card text-gray-400 text-xl"></i>
+                    </div>
+                    <input type="text" name="descripcion" id="descripcion" value="{{ form.descripcion.data if form.descripcion.data else '' }}"
+                        class="block w-full pl-14 pr-6 py-5 bg-gray-50 border-2 border-gray-100 rounded-2xl text-lg font-medium placeholder-gray-300 focus:outline-none focus:ring-4 focus:ring-green-500/20 focus:border-green-500 transition-all"
+                         required />
+                </div>
+            </div>
+                <br>
+           <div class="pb-4">
+    <label for="maestro_id" class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2 ml-2">
+        Maestro
+    </label>
+
+    <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+            <i class="fas fa-user text-gray-400 text-xl"></i>
+        </div>
+
+        <select name="maestro_id" id="maestro_id"
+            class="block w-full pl-14 pr-6 py-5 bg-gray-50 border-2 border-gray-100 rounded-2xl text-lg font-medium focus:outline-none focus:ring-4 focus:ring-green-500/20 focus:border-green-500 transition-all"
+            required>
+
+            <option value="">Seleccione un maestro</option>
+
+            {% for value, label in form.maestro_id.choices %}
+                <option value="{{ value }}"
+                    {% if form.maestro_id.data == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+</div>
+                <br>
+            <button type="submit"
+                style="background-color: #16a34a;"
+                class="w-full flex items-center justify-center py-6 rounded-2xl text-white font-black text-sm uppercase tracking-widest shadow-[0_10px_20px_rgba(22,163,74,0.3)] hover:bg-green-700 hover:shadow-[0_15px_25px_rgba(22,163,74,0.4)] transition-all transform hover:-translate-y-1 active:scale-95">
+                <i class="fas fa-database mr-3 text-xl"></i> Guardar en Base de Datos
+            </button>
+                <br>
+            <div class="mt-8 text-center">
+                <a href="{{ url_for('cursos.listado_cursos') }}" class="inline-flex items-center text-xs font-black text-gray-400 hover:text-green-600 uppercase tracking-tighter transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Volver al Listado de Cursos
+                </a>
+            </div>
+        </form>
+    </div>
+<br><br>
+</div>
+
+{% endblock %}

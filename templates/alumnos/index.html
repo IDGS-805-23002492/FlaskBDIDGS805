@@ -5,7 +5,7 @@
 <div class="flex flex-col items-center justify-center min-h-screen py-10 px-4 bg-gray-50">
     <br>
     <div class="w-full max-w-4xl mb-4 flex justify-start">
-        <a href="{{ url_for('alumnos') }}" style="border-radius: 6px;" class="inline-block w-64 text-center text-white bg-blue-600 hover:bg-blue-700 shadow-md font-semibold rounded-md text-sm px-2 py-2 transition-all duration-300">
+        <a href="{{ url_for('alumnos.addalumnos') }}" style="border-radius: 6px;" class="inline-block w-64 text-center text-white bg-blue-600 hover:bg-blue-700 shadow-md font-semibold rounded-md text-sm px-2 py-2 transition-all duration-300">
             <i class="fa-solid fa-user-plus mr-2"></i> AGREGAR ALUMNO
         </a>
     </div>
@@ -21,6 +21,8 @@
                     <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Editar</th>
                     <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider">Detalles</th>
                     <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Eliminar</th>
+                    <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Inscripciones</th>
+                    <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Cursos</th>
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-100">
@@ -33,7 +35,7 @@
 
     <td class="px-4 py-4 text-center">
         <a href="/modificarA?id={{ alumno.id }}" style="background-color: orangered; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 11px; display: inline-flex; align-items: center; border: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-            <i class="fa-solid fa-pen-to-square"></i> Modificar
+            <i class="fa-solid fa-pen-to-square"></i> MODIFICAR
         </a>
     </td>
 
@@ -48,6 +50,16 @@
             <i class="fa-solid fa-trash" style="margin-right: 8px;"></i> ELIMINAR
         </a>
     </td>
+    <td class="px-4 py-4 text-center">
+         <a href="/inscribirCurso?id={{ alumno.id }}" style="background-color:#16a34a;color:white;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;display:inline-flex;align-items:center;border:none;box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+       <i class="fa-solid fa-book mr-2"></i> INSCRIBIR
+         </a>
+</td>
+     <td class="px-4 py-4 text-center">
+         <a href="/verInscripciones?id={{ alumno.id }}" style="background-color:blue;color:white;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;display:inline-flex;align-items:center;border:none;box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+       <i class="fa-solid fa-book mr-2"></i> VER CURSOS
+         </a>
+</td>
 </tr>
 {% endfor %}
             </tbody>

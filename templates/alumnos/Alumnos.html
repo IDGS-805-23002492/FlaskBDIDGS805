@@ -12,7 +12,7 @@
             <p class="text-green-100 text-sm mt-2 font-bold uppercase tracking-widest opacity-80">Gestión Académica Integral</p>
         </div>
             <br>
-        <form action="{{ url_for('alumnos') }}" method="POST" class="p-12 space-y-8">
+        <form action="{{ url_for('alumnos.addalumnos') }}" method="POST" class="p-12 space-y-8">
 
             <div>
                 <label for="nombre" class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2 ml-2">Nombre Completo</label>
@@ -67,7 +67,7 @@
             </button>
                 <br>
             <div class="mt-8 text-center">
-                <a href="{{ url_for('index') }}" class="inline-flex items-center text-xs font-black text-gray-400 hover:text-green-600 uppercase tracking-tighter transition-colors">
+                <a href="{{ url_for('alumnos.index') }}" class="inline-flex items-center text-xs font-black text-gray-400 hover:text-green-600 uppercase tracking-tighter transition-colors">
                     <i class="fas fa-arrow-left mr-2"></i> Volver al Listado de Alumnos
                 </a>
             </div>

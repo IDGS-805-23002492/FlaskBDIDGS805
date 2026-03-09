@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+
+<div class="flex flex-col items-center justify-center min-h-screen py-10 px-4 bg-gray-50" style="margin-top: 30px; border-radius: 20px">
+    <br>
+    <div class="w-full max-w-4xl mb-6 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-800">Lista de Cursos</h1>
+        <br>
+        <a href="{{ url_for('cursos.addcurso') }}" style="border-radius:30px;  " class="inline-block text-white bg-blue-600 hover:bg-blue-700 shadow-md font-semibold rounded-md text-sm px-6 py-2.5 transition-all duration-300">
+            <i class="fa-solid fa-user-plus mr-2"></i> AGREGAR CURSO
+        </a>
+
+    </div>
+        <br>
+
+    <div class="w-full max-w-4xl overflow-hidden bg-white shadow-xl rounded-lg border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th scope="col" class="px-6 py-4 text-left font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
+                    <th scope="col" class="px-6 py-4 text-left font-bold text-gray-700 uppercase tracking-wider">Descripcion</th>
+                    <th scope="col" class="px-6 py-4 text-left font-bold text-gray-700 uppercase tracking-wider">Maestro</th>
+                    <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Editar</th>
+                    <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider">Detalles</th>
+                    <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Eliminar</th>
+                    <th scope="col" class="px-4 py-3 text-center font-bold text-gray-700 uppercase tracking-wider w-24">Alumnos</th>
+
+                </tr>
+            </thead>
+             <tbody class="bg-white divide-y divide-gray-100">
+              {% for curso in cursos %}
+<tr class="hover:bg-blue-50 transition-colors duration-150">
+    <td class="px-4 py-3 whitespace-nowrap text-gray-600">{{ curso.nombre }}</td>
+    <td class="px-4 py-3 whitespace-nowrap text-gray-600">{{ curso.descripcion }}</td>
+    <td class="px-4 py-3 whitespace-nowrap text-gray-600">{{ curso.maestro.nombre }}</td>
+
+
+
+    <td class="px-4 py-4 text-center">
+        <a href="/modificarCu?id={{ curso.id}}" style="background-color: orangered; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 11px; display: inline-flex; align-items: center; border: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-pen-to-square"></i> Modificar
+        </a>
+    </td>
+
+    <td class="px-4 py-4 text-center">
+        <a href="/detalleCu?id={{ curso.id}}" style="background-color: #9333ea; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 11px; display: inline-flex; align-items: center; border: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-circle-info" style="margin-right: 8px;"></i> DETALLES
+        </a>
+    </td>
+
+    <td class="px-4 py-4 text-center">
+        <a href="/eliminarCu?id={{ curso.id }}" style="background-color: #dc2626; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 11px; display: inline-flex; align-items: center; border: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-trash" style="margin-right: 8px;"></i> ELIMINAR
+        </a>
+    </td>
+    <td class="px-4 py-4 text-center">
+        <a href="/alumnosCurso?id={{ curso.id }}" style="background-color: cornflowerblue; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 11px; display: inline-flex; align-items: center; border: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <i class="fa-solid fa-trash" style="margin-right: 8px;"></i> VER ALUMNOS
+        </a>
+    </td>
+</tr>
+{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

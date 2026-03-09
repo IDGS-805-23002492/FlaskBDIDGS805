@@ -9,7 +9,7 @@
             <div class="h-1 w-12 bg-blue-600 mx-auto mt-4 rounded-full"></div>
         </div>
 
-        <form action="{{ url_for('modificar') }}" method="POST" class="px-10 py-10 space-y-8">
+        <form action="{{ url_for('alumnos.modificar') }}" method="POST" class="px-10 py-10 space-y-8">
             {{ form.csrf_token }}
             <input type="hidden" name="id" value="{{ form.id.data }}">
 
@@ -48,7 +48,7 @@
                 </button>
 
                 <div class="text-center">
-                    <a href="{{ url_for('index') }}" class="text-[10px] font-black text-gray-400 hover:text-gray-600 uppercase tracking-widest transition-colors">
+                    <a href="{{ url_for('alumnos.index') }}" class="text-[10px] font-black text-gray-400 hover:text-gray-600 uppercase tracking-widest transition-colors">
                         Cancelar
                     </a>
                 </div>
